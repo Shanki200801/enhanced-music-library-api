@@ -1,31 +1,13 @@
 services:
-  # app:
-  #   build: .
-  #   ports:
-  #     - "3000:3000"
-  #   volumes:
-  #     - .:/usr/src/app
-  #     - /usr/src/app/node_modules
-  #   environment:
-  #     - DATABASE_NAME=music_library
-  #     - DATABASE_USER=shashank
-  #     - DATABASE_PASSWORD=shashank
-  #     - DATABASE_HOST=db
-  #     - DATABASE_DIALECT=postgres
-  #     - JWT_SECRET=your_jwt_secret
-  #     - PORT=3000
-  #   depends_on:
-  #     - db
-
   db:
-    image: postgres:15
+    image: postgres:17
     restart: always
     environment:
-      POSTGRES_USER: shashank
-      POSTGRES_PASSWORD: shashank
+      POSTGRES_USER: ${DATABASE_USER:-music}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?set DATABASE_PASSWORD}
       POSTGRES_DB: music_library
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
 

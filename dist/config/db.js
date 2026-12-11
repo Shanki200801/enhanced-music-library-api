@@ -14,10 +14,11 @@ dotenv_1.default.config();
 const sequelize = new sequelize_typescript_1.Sequelize({
     database: process.env.DATABASE_NAME || "music_library",
     dialect: "postgres",
-    username: process.env.DATABASE_USER || "user",
-    password: process.env.DATABASE_PASSWORD || "password",
-    host: process.env.DATABASE_HOST || "db",
-    models: [User_1.User, Artist_1.Artist, Album_1.Album, Track_1.Track, Favorite_1.Favorite], // Add all models here
+    username: process.env.DATABASE_USER || "music",
+    password: process.env.DATABASE_PASSWORD,
+    host: process.env.DATABASE_HOST || "localhost",
+    port: Number(process.env.DATABASE_PORT || 5433),
+    models: [User_1.User, Artist_1.Artist, Album_1.Album, Track_1.Track, Favorite_1.Favorite],
     logging: false,
 });
 exports.default = sequelize;
