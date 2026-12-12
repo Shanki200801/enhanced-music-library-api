@@ -1,20 +1,16 @@
-# Base image
-FROM node:18
-
-# Set working directory
+FROM node:24-alpine AS build
 WORKDIR /usr/src/app
-
-# Copy package.json and package-lock.json
 COPY package*.json ./
-
-# Install dependencies
-RUN npm install
-
-# Copy application code
+RUN npm ci
 COPY . .
+RUN npm run build
 
-# Expose the application port
+FROM node:24-alpine
+ENV NODE_ENV=production
+WORKDIR /usr/src/app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY --from=build /usr/src/app/dist ./dist
+USER node
 EXPOSE 3000
-
-# Command to run the app
-CMD ["npm", "start"]
+CMD ["node", "dist/index.js"]
